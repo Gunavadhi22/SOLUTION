@@ -1,0 +1,47 @@
+package Day4;
+
+import java.util.Scanner;
+
+public class Hackerrank {
+
+    public static int gcd(int a, int b) {
+        while(b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int gokulPower = sc.nextInt();  
+        int minorPower = sc.nextInt();   
+        int totalPower = sc.nextInt();  
+        int gokulScore = 0;
+        int minorScore = 0;
+        boolean gokulTurn = true;
+        while(totalPower > 0) {
+            if(gokulTurn) {
+                int gcd = gcd(gokulPower, totalPower);
+                gokulScore += gcd;
+                totalPower -= gcd;
+                gokulTurn = false;
+            } else {
+                int gcd = gcd(minorPower, totalPower);
+                minorScore += gcd;
+                totalPower -= gcd;
+                gokulTurn = true;
+            }
+        }
+
+        if(gokulScore > minorScore) {
+            System.out.println("Winner: Gokul");
+        } else if(minorScore > gokulScore) {
+            System.out.println("Winner: Minor");
+        } else {
+            System.out.println("It's a draw!");
+        }
+
+        sc.close();
+    }
+}
